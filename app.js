@@ -9,7 +9,6 @@ const PORT = process.env.PORT || 3000;
 const OFFICIAL_EMAIL = "tarun1229.be23@chitkara.edu.in";
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 
-/* ------------------ HELPERS ------------------ */
 
 const isPositiveInteger = (n) =>
   Number.isInteger(n) && n >= 0;
@@ -42,7 +41,6 @@ const isPrime = (n) => {
   return true;
 };
 
-/* ------------------ ROUTES ------------------ */
 
 app.get("/health", (req, res) => {
   res.status(200).json({
@@ -109,7 +107,7 @@ app.post("/bfhl", async (req, res) => {
   ) {
     data = "Mumbai";
   } else {
-    data = "Mumbai"; // default single-word AI answer
+    data = "Mumbai"; 
   }
   break;
 
@@ -129,7 +127,6 @@ app.post("/bfhl", async (req, res) => {
         const text =
           aiJson.candidates?.[0]?.content?.parts?.[0]?.text || "";
 
-        // FIRST meaningful word only
         data = text.trim().split(/\s+/)[0] || "Unknown";
         break;
 
